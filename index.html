@@ -3,21 +3,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Firehost - Minecraft Hosting</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d18;color:white;font-family:Arial,sans-serif}
-header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;background:#10182b}
-.logo{font-size:28px;font-weight:bold;color:#8b75ff}
-main{max-width:850px;margin:65px auto;padding:20px;text-align:center}
-h1{font-size:45px}
-p{color:#aab3c8}
-.panel{background:#151e32;padding:30px;border-radius:15px;margin-top:30px}
-input,select{width:100%;padding:14px;margin:10px 0;background:#0b1222;color:white;border:1px solid #34415e;border-radius:8px}
-button{padding:14px 25px;background:#7558ff;color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+body{margin:0;background:#090d18;color:white;font-family:Arial}
+header{padding:22px 7%;background:#10182b;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:bold;color:#9275ff}
+main{max-width:950px;margin:45px auto;padding:20px}
+h1{text-align:center;font-size:38px}
+.subtitle{text-align:center;color:#aab3c8}
+.panel{background:#151e32;padding:25px;border-radius:14px;margin:25px 0}
+input,select{width:100%;padding:14px;margin:9px 0;background:#0b1222;color:white;border:1px solid #34415e;border-radius:8px}
+button{padding:12px 20px;background:#7558ff;color:white;border:0;border-radius:7px;cursor:pointer;margin:5px}
 button:hover{background:#927eff}
-#result{margin-top:20px;color:#76e6a5}
+.console{background:#050910;color:#83f5a4;padding:18px;border-radius:9px;min-height:160px;font-family:monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.status{color:#ffc65c}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}h1{font-size:29px}}
 </style>
 </head>
 <body>
@@ -27,31 +30,77 @@ button:hover{background:#927eff}
 </header>
 <main>
 <h1>Create Your Minecraft Server</h1>
-<p>Simple Minecraft server dashboard.</p>
+<p class="subtitle">Your server. Your world. Your control.</p>
+
 <div class="panel">
 <h2>Server Configuration</h2>
 <input id="serverName" placeholder="Enter server name">
+
 <select id="version">
 <option>Paper 1.21.11</option>
 <option>Paper 1.21</option>
 <option>Vanilla 1.21.11</option>
 </select>
+
 <select id="ram">
-<option>1 GB RAM</option>
-<option>2 GB RAM</option>
 <option>4 GB RAM</option>
+<option>6 GB RAM</option>
+<option>8 GB RAM</option>
+<option>16 GB RAM</option>
+<option>32 GB RAM</option>
+<option>64 GB RAM</option>
 </select>
+
 <button onclick="createServer()">Create Server</button>
-<div id="result"></div>
+<p id="result"></p>
+</div>
+
+<div class="panel">
+<h2>Server Dashboard</h2>
+<p>Server: <span id="displayName">Not created</span></p>
+<p class="status" id="status">Status: Offline (Demo)</p>
+<div class="grid">
+<button onclick="startServer()">Start</button>
+<button onclick="stopServer()">Stop</button>
+<button onclick="restartServer()">Restart</button>
+<button onclick="clearConsole()">Clear Console</button>
+</div>
+<h3>Console</h3>
+<div class="console" id="console">[Firehost] Welcome to your server console.
+[Firehost] Demo mode - backend not connected.</div>
 </div>
 </main>
 <script>
+let serverCreated=false;
+function log(message){
+document.getElementById('console').textContent+=
+'\n[Firehost] '+message;
+}
 function createServer(){
-const name=document.getElementById('serverName').value.trim();
+let name=document.getElementById('serverName').value.trim();
 if(!name){alert('Enter a server name!');return;}
-document.getElementById('result').innerHTML=
-'Server configuration saved locally for: '+name+
-'<br>Connect a hosting backend to create a real server.';
+serverCreated=true;
+document.getElementById('displayName').textContent=name;
+document.getElementById('result').textContent=
+'Configuration saved locally! Backend required for a real server.';
+log('Configuration created for '+name);
+}
+function startServer(){
+if(!serverCreated){alert('Create a server first!');return;}
+document.getElementById('status').textContent='Status: Start requested (Demo)';
+log('Start requested. Connect a backend to start the server.');
+}
+function stopServer(){
+document.getElementById('status').textContent='Status: Offline (Demo)';
+log('Stop requested (Demo).');
+}
+function restartServer(){
+if(!serverCreated){alert('Create a server first!');return;}
+document.getElementById('status').textContent='Status: Restart requested (Demo)';
+log('Restart requested (Demo).');
+}
+function clearConsole(){
+document.getElementById('console').textContent='';
 }
 </script>
 </body>
